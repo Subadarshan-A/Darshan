@@ -92,10 +92,6 @@ section.venue{background:var(--cream);padding:88px 24px}
 @media(max-width:768px){.venue-grid{grid-template-columns:1fr}}
 .btn-gold{display:inline-flex;align-items:center;gap:8px;margin-top:32px;background:var(--gold-gradient);color:var(--cream);
   text-decoration:none;padding:14px 36px;border-radius:999px;font-family:'Cinzel',serif;font-size:.9rem;letter-spacing:.05em;box-shadow:var(--shadow-gold)}
-.btn-outline{display:inline-flex;align-items:center;gap:8px;margin-top:32px;padding:13px 32px;border-radius:999px;
-  border:1px solid var(--gold-soft);color:var(--gold-soft);text-decoration:none;
-  font-family:'Cinzel',serif;font-size:.9rem;letter-spacing:.05em}
-.btn-outline:hover{background:rgba(226,200,135,.12)}
 /* footer */
 footer{background:var(--ink);color:var(--cream);text-align:center;padding:72px 24px}
 footer h3{font-family:'Great Vibes',cursive;font-size:clamp(2.5rem,6vw,3.75rem);margin-top:12px}
@@ -216,7 +212,6 @@ footer h3{font-family:'Great Vibes',cursive;font-size:clamp(2.5rem,6vw,3.75rem);
   <!-- Save the date to calendar -->
   <div class="cal-actions">
     <a id="addGoogle" class="btn-gold" href="#" target="_blank" rel="noreferrer">📅 Add to Google Calendar</a>
-    <a id="addIcs" class="btn-outline" href="#">⬇ Apple / Outlook Calendar</a>
   </div>
 </footer>
 
@@ -362,10 +357,10 @@ popup.addEventListener('click',function(e){if(e.target===popup)popup.classList.r
 (function () {
   var ev = {
     title: "Wedding of Subadarshan & Bharathi Pooja",
-    details: "Join us to celebrate the wedding of Subadarshan & Bharathi Pooja. Engagement on 27 Jan, Marriage on 28 Jan 2027.",
-    location: "MSK Diamond Mahal, Avadi, Chennai",
+    details: "Join us to celebrate the wedding of Subadarshan & Bharathi Pooja. Engagement on 27 Jan, Marriage on 28 Jan, Reception on 30 Jan 2027 @ Madurai.",
+    location: "MSK Diamond Mahal, Chennai  & Elite Master Mahal , Madurai",
     start: "20270128",
-    end: "20270129"   // all-day events end on the NEXT day
+    end: "20270130"   // all-day events end on the NEXT day
   };
 
   // Google Calendar link
@@ -379,40 +374,6 @@ popup.addEventListener('click',function(e){if(e.target===popup)popup.classList.r
   document.getElementById("addGoogle").href =
     "https://calendar.google.com/calendar/render?" + g.toString();
 
-  // Apple / Outlook (.ics download)
-  function esc(t){ return t.replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n"); }
-  document.getElementById("addIcs").addEventListener("click", function (e) {
-    e.preventDefault();
-    var ics = [
-      "BEGIN:VCALENDAR",
-      "VERSION:2.0",
-      "PRODID:-//Wedding Invite//EN",
-      "BEGIN:VEVENT",
-      "UID:wedding-20270128@subadarshan-pooja",
-      "DTSTAMP:20261211T000000Z",
-      "DTSTART;VALUE=DATE:" + ev.start,
-      "DTEND;VALUE=DATE:" + ev.end,
-      "SUMMARY:" + esc(ev.title),
-      "DESCRIPTION:" + esc(ev.details),
-      "LOCATION:" + esc(ev.location),
-      "BEGIN:VALARM",
-      "TRIGGER:-P1D",
-      "ACTION:DISPLAY",
-      "DESCRIPTION:Wedding tomorrow",
-      "END:VALARM",
-      "END:VEVENT",
-      "END:VCALENDAR"
-    ].join("\r\n");
-
-    var url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
-    var a = document.createElement("a");
-    a.href = url;
-    a.download = "Subadarshan-Pooja-Wedding.ics";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-  });
 })();
 </script>
 </body>
